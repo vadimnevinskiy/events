@@ -1,7 +1,11 @@
+from typing import TYPE_CHECKING
 from .base import Base
-from sqlalchemy.orm import Mapped, mapped_column
+from sqlalchemy.orm import Mapped, mapped_column, relationship
 from sqlalchemy import Integer, String, DateTime, func
 from datetime import datetime
+
+if TYPE_CHECKING:
+    from .events import Event
 
 
 class User(Base):
@@ -21,6 +25,8 @@ class User(Base):
         server_default=func.now(),
         onupdate=func.now(),
     )
+
+    events_list: Mapped[list["Event"]] = relationship("Event", back_populates="author")
 
     def __repr__(self) -> str:
         return (

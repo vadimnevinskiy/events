@@ -4,7 +4,7 @@ from sqlalchemy import engine_from_config
 from sqlalchemy import pool
 
 from alembic import context
-from models import Base, User
+from models import Base, User, Event
 from config import settings
 
 # this is the Alembic Config object, which provides
