@@ -1,4 +1,4 @@
-from pydantic import BaseModel
+from pydantic import BaseModel, EmailStr
 from datetime import datetime
 
 
@@ -6,7 +6,7 @@ class UserBrief(BaseModel):
     id: int
     first_name: str
     last_name: str
-    email: str
+    email: EmailStr
     created_at: datetime
     updated_at: datetime
 
