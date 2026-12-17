@@ -1,0 +1,40 @@
+from pydantic import BaseModel
+from datetime import datetime
+
+
+class EventBrief(BaseModel):
+    id: int
+    title: int
+    description: str | None = None
+    started_at: datetime
+    finished_at: datetime
+    created_at: datetime
+    updated_at: datetime
+
+    model_config = {"from_attribute": True}
+
+
+class User(BaseModel):
+    first_name: str
+    last_name: str
+    email: str
+
+
+class UserCreate(User):
+    password_hash: str
+
+
+class UserUpdate(User):
+    first_name: str | None = None
+    last_name: str | None = None
+    email: str | None = None
+
+
+class UserResponse(User):
+    id: int
+    created_at: datetime
+    updated_at: datetime
+
+    events_list: list[EventBrief]
+
+    model_config = {"from_attribute": True}
