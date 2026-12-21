@@ -8,7 +8,9 @@ from dto import ResponseMessage
 
 async def get_events(db: AsyncSession) -> Sequence[Event]:
     sql_query = (
-        select(Event).options(selectinload(Event.author)).where(asc(Event.created_at))
+        select(Event)
+        .options(selectinload(Event.author))
+        .order_by(asc(Event.created_at))
     )
     result = await db.scalars(sql_query)
     events: Sequence[Event] = result.all()
