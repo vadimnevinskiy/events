@@ -39,7 +39,8 @@ async def create_user(new_user: UserCreate, db: AsyncSession) -> User:
     try:
         created_user: User = await crud_users.create_user(user, db)
         await db.commit()
-        return created_user
+        user: User = await crud_users.get_user_by_id(created_user.id, db)
+        return user
     except IntegrityError as exc:
         await db.rollback()
 

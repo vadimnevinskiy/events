@@ -10,7 +10,7 @@ class UserBrief(BaseModel):
     created_at: datetime
     updated_at: datetime
 
-    model_config = {"from_attribute": True}
+    model_config = {"from_attributes": True}
 
 
 class Event(BaseModel):
@@ -40,4 +40,4 @@ class EventResponse(Event):
 
     author: UserBrief
 
-    model_config = {"from_attribute": True}
+    model_config = {"from_attributes": True}
