@@ -1,22 +1,27 @@
 from collections.abc import Sequence
 from sqlalchemy.ext.asyncio import AsyncSession
 from models import Event
-from sqlalchemy import select
+from sqlalchemy import select, asc
+from sqlalchemy.orm import selectinload
 from dto import ResponseMessage
 
 
 async def get_events(db: AsyncSession) -> Sequence[Event]:
-    sql_query = select(Event)
+    sql_query = (
+        select(Event).options(selectinload(Event.author)).where(asc(Event.created_at))
+    )
     result = await db.scalars(sql_query)
     events: Sequence[Event] = result.all()
 
     return events
 
 
-async def get_event_by_id(event_id: int, db: AsyncSession) -> Event:
-    sql_query = select(Event).where(Event.id == event_id)
+async def get_event_by_id(event_id: int, db: AsyncSession) -> Event | None:
+    sql_query = (
+        select(Event).options(selectinload(Event.author)).where(Event.id == event_id)
+    )
     result = await db.scalars(sql_query)
-    event: Event = result.first()
+    event: Event | None = result.first()
 
     return event
 

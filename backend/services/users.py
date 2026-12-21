@@ -59,13 +59,12 @@ async def delete_user(user_id: int, db: AsyncSession) -> ResponseMessage:
         raise UserNotFound(user_id)
 
     try:
-        response: ResponseMessage = await crud_users.delete_user(user, db)
+        result: ResponseMessage = await crud_users.delete_user(user, db)
         await db.commit()
+        return result
     except IntegrityError as exc:
         await db.rollback()
         raise UserCanNotBeDeleted(user_id) from exc
-
-    return response
 
 
 async def update_user(user_id: int, new_user: UserUpdate, db: AsyncSession) -> User:

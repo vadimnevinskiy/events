@@ -14,7 +14,7 @@ class UserBrief(BaseModel):
 
 
 class Event(BaseModel):
-    title: int
+    title: str
     description: str | None = None
     author_id: int
     started_at: datetime
