@@ -1,4 +1,4 @@
-from pydantic import BaseModel, EmailStr
+from pydantic import BaseModel, EmailStr, Field
 from datetime import datetime
 
 
@@ -6,6 +6,7 @@ class EventBrief(BaseModel):
     id: int
     title: str
     description: str | None = None
+    guest_limit: int = Field(gt=0, le=10)
     started_at: datetime
     finished_at: datetime
     created_at: datetime
