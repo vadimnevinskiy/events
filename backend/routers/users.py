@@ -3,6 +3,7 @@ from fastapi import APIRouter, Depends, HTTPException, status
 from models import User
 from schemas import UserResponse, UserCreate, UserUpdate
 from sqlalchemy.ext.asyncio import AsyncSession
+from sqlalchemy.exc import IntegrityError
 from db_helper import db_helper
 from services import users as service_user
 from errors import UserNotFound, UserAlreadyExists, UserCanNotBeDeleted
@@ -38,6 +39,8 @@ async def create_user(
         return UserResponse.model_validate(user)
     except UserAlreadyExists as exc:
         raise HTTPException(status_code=status.HTTP_409_CONFLICT, detail=str(exc))
+    except IntegrityError as e:
+        raise HTTPException(status_code=status.HTTP_409_CONFLICT, detail=str(e))
 
 
 @router.delete("/{user_id}", response_model=ResponseMessage)
@@ -55,7 +58,22 @@ async def delete_user(
         raise HTTPException(
             status_code=status.HTTP_409_CONFLICT, detail=str(exc_can_not_be_deleted)
         )
-    except Exception as e:
+    except IntegrityError as e:
         raise HTTPException(
             status_code=status.HTTP_409_CONFLICT, detail=str(f"Error = {e}")
         )
+
+
+@router.put("/{user_id}", response_model=UserResponse)
+async def update_user(
+    user_id: int, new_user: UserUpdate, db: AsyncSession = Depends(db_helper.get_db)
+) -> UserResponse:
+    try:
+        user = await service_user.update_user(user_id, new_user, db)
+        return UserResponse.model_validate(user)
+    except UserNotFound as exc_not_found:
+        raise HTTPException(
+            status_code=status.HTTP_404_NOT_FOUND, detail=str(exc_not_found)
+        )
+    except IntegrityError as e:
+        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail=str(e))

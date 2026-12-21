@@ -4,7 +4,7 @@ from datetime import datetime
 
 class EventBrief(BaseModel):
     id: int
-    title: int
+    title: str
     description: str | None = None
     started_at: datetime
     finished_at: datetime

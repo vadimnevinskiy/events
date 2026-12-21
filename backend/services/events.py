@@ -40,8 +40,8 @@ async def create_event(new_event: EventCreate, user_id: int, db: AsyncSession) -
     try:
         created_event = await crud_events.create_event(event, db)
         await db.commit()
-        await db.refresh(created_event)
-        return created_event
+        event = await crud_events.get_event_by_id(created_event.id, db)
+        return event
     except IntegrityError as exc:
         await db.rollback()
 

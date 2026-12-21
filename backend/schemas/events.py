@@ -16,7 +16,6 @@ class UserBrief(BaseModel):
 class Event(BaseModel):
     title: str
     description: str | None = None
-    author_id: int
     started_at: datetime
     finished_at: datetime
 
@@ -26,9 +25,8 @@ class EventCreate(Event):
 
 
 class EventUpdate(Event):
-    title: int | None = None
+    title: str | None = None
     description: str | None = None
-    author_id: int | None = None
     started_at: datetime | None = None
     finished_at: datetime | None = None
 
@@ -37,7 +35,7 @@ class EventResponse(Event):
     id: int
     created_at: datetime
     updated_at: datetime
-
+    author_id: int
     author: UserBrief
 
     model_config = {"from_attributes": True}
